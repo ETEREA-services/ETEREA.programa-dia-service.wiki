@@ -1,5 +1,53 @@
 # Issues Cerrados - Servicio Core
 
+## #17: refactor(controller): deshabilitar tarea programada de importación
+**Creado:** 2025-07-02T17:38:27+00:00
+**Cerrado:** 2025-07-02T17:39:09+00:00
+
+**Milestone:** Improvements
+
+**Labels:** refactor
+
+## Descripción
+Este Pull Request deshabilita la tarea programada `importManyCompletedFromWebScheduled()` en `ProgramaDiaController.java` al comentar la anotación `@Scheduled`.
+
+## Cambios Realizados
+- Se ha comentado la línea `@Scheduled(cron = "0 30 * * * *")` en el método `importManyCompletedFromWebScheduled()` dentro de `src/main/java/eterea/programa/dia/service/controller/facade/ProgramaDiaController.java`.
+
+## Impacto Potencial
+- La importación automática de programas completados desde la web, que se ejecutaba a través de esta tarea programada, dejará de funcionar. Esto podría requerir una ejecución manual o una reconfiguración si la funcionalidad es necesaria.
+
+## Verificación
+1.  Asegúrate de que la rama `16-deshabilitar-tarea-programada-en-programadiacontroller` esté activa.
+2.  Revisa el archivo `src/main/java/eterea/programa/dia/service/controller/facade/ProgramaDiaController.java` y confirma que la línea `@Scheduled` del método `importManyCompletedFromWebScheduled()` está comentada.
+3.  Verifica que la aplicación se compila y ejecuta correctamente.
+
+## Notas Adicionales
+Este cambio se realiza para deshabilitar temporalmente la ejecución automática de esta tarea.
+
+---
+
+## #16: Deshabilitar tarea programada en ProgramaDiaController
+**Creado:** 2025-07-02T17:31:42+00:00
+**Cerrado:** 2025-07-02T17:39:09+00:00
+
+**Milestone:** Improvements
+
+**Labels:** refactor
+
+Se ha deshabilitado la tarea programada `importManyCompletedFromWebScheduled()` en `src/main/java/eterea/programa/dia/service/controller/facade/ProgramaDiaController.java` al comentar la anotación `@Scheduled`.
+
+Este cambio se encuentra actualmente sin commitear.
+
+**Commits recientes relevantes:**
+- `31bcccd - Daniel Quinteros, 2 days ago : Merge pull request #15 from ETEREA-services/14-release-010-new-features-dependency-updates-and-documentation-improvements`
+- `bb1a87d - dqmdz, 2 days ago : feat(release): prepare 0.1.0 with new features and documentation`
+- `8444fb0 - Daniel Quinteros, 3 months ago : Merge pull request #13 from ETEREA-services/12-actualización-de-dependencias-y-mejoras-en-el-manejo-de-logs`
+- `6ec6f75 - dqmdz, 3 months ago : chore(deps): update dependencies and improve documentation`
+- `f31cf2c - Daniel Quinteros, 6 months ago : Merge pull request #11 from ETEREA-services/10-separar-endpoint-y-scheduled-task-para-importación-de-programas-completados`
+
+---
+
 ## #15: feat(release): prepare 0.1.0 with new features and documentation
 **Creado:** 2025-06-30T17:46:53+00:00
 **Cerrado:** 2025-06-30T17:47:28+00:00
