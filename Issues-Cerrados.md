@@ -1,5 +1,76 @@
 # Issues Cerrados - Servicio Core
 
+## #19: feat(service): add tracking and re-enable scheduled task
+**Creado:** 2025-07-02T22:26:51+00:00
+**Cerrado:** 2025-07-02T22:27:42+00:00
+
+**Milestone:** Improvements
+
+**Labels:** documentation, dependencies, feature
+
+## Descripción
+Este Pull Request introduce la versión 0.2.0 del servicio, incorporando una nueva funcionalidad de seguimiento y reactivando una tarea programada clave. Resuelve la issue #18.
+
+## Cambios Realizados
+- [x] **Actualización de Versión:** Se actualizó `CHANGELOG.md` y `pom.xml` a la versión `0.2.0`.
+- [x] **Implementación de Tracking:**
+    - Se añadió `TrackClient.java` para la interacción con el servicio de seguimiento.
+    - Se creó `TrackDto.java` para definir la estructura de datos de seguimiento.
+    - Se modificaron `MakeFacturaProgramaDiaClient.java` y `VouchersClient.java` para integrar `TrackDto` en sus métodos relevantes.
+    - Se actualizó `ProgramaDiaService.java` para utilizar el nuevo cliente y DTO de seguimiento.
+- [x] **Reactivación de Tarea Programada:** Se re-habilitó la anotación `@Scheduled` en `ProgramaDiaController.java` para `importManyCompletedFromWebScheduled`, reactivando la tarea programada de importación.
+
+## Impacto Potencial
+- [ ] La integración del tracking podría tener un impacto en el rendimiento si el servicio de tracking tiene alta latencia.
+- [ ] La reactivación de la tarea programada podría aumentar la carga del sistema en los momentos de ejecución programada.
+
+## Verificación
+1. `git checkout 18-featrelease-prepare-020-with-tracking-and-scheduled-task-re-enablement`
+2. `mvn clean install`
+3. `mvn spring-boot:run`
+4. Verificar que la aplicación inicia correctamente y que la tarea programada se ejecuta según lo esperado (cada 30 minutos).
+5. Realizar pruebas de integración para las funcionalidades de `MakeFacturaProgramaDiaClient` y `VouchersClient` para asegurar que el tracking se envía correctamente.
+
+## Notas Adicionales
+Este PR aborda la issue #18.
+
+---
+
+## #18: feat(release): Prepare 0.2.0 with tracking and scheduled task re-enablement
+**Creado:** 2025-07-02T22:22:18+00:00
+**Cerrado:** 2025-07-02T22:27:43+00:00
+
+**Milestone:** Improvements
+
+**Labels:** documentation, dependencies, feature
+
+This issue reflects the changes made to the repository, leading to version 0.2.0.
+
+**Changes:**
+
+*   **Version Update:**
+    *   `CHANGELOG.md` updated to version `0.2.0` with recent changes.
+    *   `pom.xml` updated from `0.1.0` to `0.2.0`.
+
+*   **Tracking Functionality Implementation:**
+    *   Added `TrackClient.java` for tracking.
+    *   Introduced `TrackDto.java` to define tracking data structure.
+    *   Modified `MakeFacturaProgramaDiaClient.java` and `VouchersClient.java` to incorporate `TrackDto` in relevant methods.
+    *   Updated `ProgramaDiaService.java` to utilize the new tracking client and DTO.
+
+*   **Scheduled Task Re-enablement:**
+    *   The `@Scheduled` annotation in `ProgramaDiaController.java` for `importManyCompletedFromWebScheduled` has been uncommented, re-enabling the scheduled task.
+
+**Relevant Commits:**
+
+*   `2f2645a` - Merge pull request #17 from ETEREA-services/16-deshabilitar-tarea-programada-en-programadiacontroller
+*   `4c50789` - Eliminación temporal del Scheduled de Facturación Automática
+*   `31bcccd` - Merge pull request #15 from ETEREA-services/14-release-010-new-features-dependency-updates-and-documentation-improvements
+*   `bb1a87d` - feat(release): prepare 0.1.0 with new features and documentation
+*   `8444fb0` - Merge pull request #13 from ETEREA-services/12-actualización-de-dependencias-y-mejoras-en-el-manejo-de-logs
+
+---
+
 ## #17: refactor(controller): deshabilitar tarea programada de importación
 **Creado:** 2025-07-02T17:38:27+00:00
 **Cerrado:** 2025-07-02T17:39:09+00:00
