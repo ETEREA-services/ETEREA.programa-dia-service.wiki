@@ -1,10 +1,10 @@
-# Eterea Core Service
+# Servicio de Programa del Día
 
-Bienvenido a la Wiki del Servicio Core de Eterea.
+Bienvenido a la Wiki del Servicio de Programa del Día.
 
 ## Propósito
 
-El Servicio Core es el componente central para la gestión financiera y contable, proporcionando funcionalidades esenciales como:
+El Servicio de Programa del Día es el componente central para la gestión financiera y contable, proporcionando funcionalidades esenciales como:
 
 - Gestión de transferencias entre negocios
 - Control de movimientos contables y valores
