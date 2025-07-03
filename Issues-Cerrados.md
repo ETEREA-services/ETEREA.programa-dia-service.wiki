@@ -1,5 +1,13 @@
 # Issues Cerrados - Servicio Core
 
+## #22: Rehabilitación del proceso automático
+**Creado:** 2025-07-03T00:17:26+00:00
+**Cerrado:** 2025-07-03T00:17:32+00:00
+
+Sin descripción
+
+---
+
 ## #21: feat(release): 0.3.0
 **Creado:** 2025-07-03T00:14:17+00:00
 **Cerrado:** 2025-07-03T00:14:36+00:00
